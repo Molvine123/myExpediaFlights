@@ -1,0 +1,18 @@
+<?php
+require_once '../db.php';
+
+class CityModel {
+    private $db;
+    public function __construct() { $this->db = new db(); }
+
+    public function getAll() { return $this->db->getJSON("CALL GetAllCities()"); }
+    public function getById($id) { return $this->db->getJSON("CALL GetCityByID($id)"); }
+    public function insert($id, $name, $countryId) { 
+        return $this->db->getdata("CALL InsertCity($id, '$name', $countryId)"); 
+    }
+    public function update($id, $name, $countryId) { 
+        return $this->db->getdata("CALL UpdateCity($id, '$name', $countryId)"); 
+    }
+    public function delete($id) { return $this->db->getdata("CALL DeleteCity($id)"); }
+}
+?>
